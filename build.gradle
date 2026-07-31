@@ -31,3 +31,10 @@ tasks.withType(JavaCompile) {
 	options.encoding = 'UTF-8'
 	options.release.set(11)
 }
+
+tasks.register('run', JavaExec) {
+	group = 'application'
+	description = 'Launches RuneLite with the TaskJingle plugin sideloaded for local testing'
+	classpath = sourceSets.test.runtimeClasspath
+	main = 'com.taskjingle.TaskJinglePluginTest'
+}
