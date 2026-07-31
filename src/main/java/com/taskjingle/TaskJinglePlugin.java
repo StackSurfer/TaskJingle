@@ -17,14 +17,9 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
-import net.runelite.client.ui.ClientToolbar;
-import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.util.Text;
 
 import javax.inject.Inject;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.net.URL;
 import java.util.EnumMap;
@@ -48,10 +43,6 @@ public class TaskJinglePlugin extends Plugin
 	private ChatCommandManager chatCommandManager;
 	@Inject
 	private TaskJingleConfig config;
-	@Inject
-	private ClientToolbar clientToolbar;
-
-	private NavigationButton navButton;
 	static final Pattern CHAT_COMPLETE_MESSAGE = Pattern.compile("You've completed (?:at least )?(?<tasks>[\\d,]+) (?:\\w+ )?tasks?(?: and received \\d+ points, giving you a total of (?<points>[\\d,]+)| and reached the maximum amount of Slayer points \\((?<points2>[\\d,]+)\\))?");
 	private MP3Player trackPlayer = new MP3Player(getClass().getClassLoader().getResource("task-jingle.mp3"));
 	private MP3Player tracklPlayer = new MP3Player(getClass().getClassLoader().getResource("lvlup.mp3"));
@@ -67,25 +58,12 @@ public class TaskJinglePlugin extends Plugin
 	protected void startUp() throws Exception
 	{
 		log.info("Task jingle started!");
-
-		TaskJinglePluginPanel panel = new TaskJinglePluginPanel(this);
-		BufferedImage icon = createIcon();
-
-		navButton = NavigationButton.builder()
-				.tooltip("TaskJingle")
-				.icon(icon)
-				.priority(5)
-				.panel(panel)
-				.build();
-
-		clientToolbar.addNavigation(navButton);
 	}
 
 	@Override
 	protected void shutDown() throws Exception{
 		log.info("Task jingle stopped!");
 		CurrentLevelsMap.clear();
-		clientToolbar.removeNavigation(navButton);
 	}
 	@Subscribe
 	public void onChatMessage(ChatMessage event)
@@ -285,16 +263,6 @@ public class TaskJinglePlugin extends Plugin
 		customltrack.setVolume(config.volume());
 		customltrack.play();
 	}
-	private BufferedImage createIcon()
-	{
-		BufferedImage icon = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-		Graphics2D g = icon.createGraphics();
-		g.setColor(new Color(0, 153, 76));
-		g.fillOval(0, 0, 16, 16);
-		g.dispose();
-		return icon;
-	}
-
 	private void Loadcurrentlevels()
 	{
 		for (final Skill skill : Skill.values())
