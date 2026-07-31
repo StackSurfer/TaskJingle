@@ -37,4 +37,5 @@ tasks.register('run', JavaExec) {
 	description = 'Launches RuneLite with the TaskJingle plugin sideloaded for local testing'
 	classpath = sourceSets.test.runtimeClasspath
 	main = 'com.taskjingle.TaskJinglePluginTest'
+	enableAssertions = true
 }
